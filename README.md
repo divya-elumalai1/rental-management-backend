@@ -60,19 +60,23 @@ mvn test
 
 ## Endpoints
 
-Sprint 0 exposes only:
-
 ```text
 GET /api/health
 GET /actuator/health
+GET /api/houses
+GET /api/houses/{uuid}
+POST /api/houses
+PUT /api/houses/{uuid}
+DELETE /api/houses/{uuid}
 ```
 
-Both endpoints are intended for local checks and deployment health probes.
+The health endpoints are intended for local checks and deployment health probes.
+House endpoints provide CRUD operations backed by PostgreSQL.
 
 ## Package structure
 
 ```text
-com.sapthagiri.rentalmanagement
+com.rentalmanagement
 ├── common
 ├── config
 ├── controller
