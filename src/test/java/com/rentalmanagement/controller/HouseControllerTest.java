@@ -129,6 +129,22 @@ class HouseControllerTest {
     }
 
     @Test
+    void createReturnsValidationDetails() throws Exception {
+        mockMvc.perform(post("/api/houses")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "houseNumber": "",
+                                  "configuration": "1BHK",
+                                  "floorNumber": 0
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.errors.houseNumber").exists());
+    }
+
+    @Test
     void createRejectsNegativeFloor() throws Exception {
         mockMvc.perform(post("/api/houses")
                         .contentType(MediaType.APPLICATION_JSON)
